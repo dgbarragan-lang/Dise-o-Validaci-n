@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>Calculadora.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">Proyecto de Pruebas Unitarias</a> &gt; <a href="index.source.html" class="el_package">com.ejemplo</a> &gt; <span class="el_source">Calculadora.java</span></div><h1>Calculadora.java</h1><pre class="source lang-java linenums">package com.ejemplo;
+
+/**
+ * Clase Calculadora con operaciones matemáticas básicas.
+ * Incluye operaciones de suma, resta, multiplicación, división,
+ * verificación de números pares, factorial y potencia.
+ */
+<span class="fc" id="L8">public class Calculadora {</span>
+    
+    /**
+     * Suma dos números enteros.
+     * @param a Primer número
+     * @param b Segundo número
+     * @return Resultado de la suma
+     */
+    public int sumar(int a, int b) {
+<span class="fc" id="L17">        return a + b;</span>
+    }
+    
+    /**
+     * Resta dos números enteros.
+     * @param a Minuendo
+     * @param b Sustraendo
+     * @return Resultado de la resta
+     */
+    public int restar(int a, int b) {
+<span class="fc" id="L27">        return a - b;</span>
+    }
+    
+    /**
+     * Multiplica dos números enteros.
+     * @param a Primer factor
+     * @param b Segundo factor
+     * @return Producto de la multiplicación
+     */
+    public int multiplicar(int a, int b) {
+<span class="fc" id="L37">        return a * b;</span>
+    }
+    
+    /**
+     * Divide dos números enteros.
+     * @param a Dividendo
+     * @param b Divisor
+     * @return Cociente de la división como double
+     * @throws IllegalArgumentException si el divisor es cero
+     */
+    public double dividir(int a, int b) {
+<span class="fc bfc" id="L48" title="All 2 branches covered.">        if (b == 0) {</span>
+<span class="fc" id="L49">            throw new IllegalArgumentException(&quot;No se puede dividir por cero&quot;);</span>
+        }
+<span class="fc" id="L51">        return (double) a / b;</span>
+    }
+    
+    /**
+     * Determina si un número es par.
+     * @param numero Número a evaluar
+     * @return true si el número es par, false si es impar
+     */
+    public boolean esPar(int numero) {
+<span class="fc bfc" id="L60" title="All 2 branches covered.">        return numero % 2 == 0;</span>
+    }
+    
+    /**
+     * Calcula el factorial de un número.
+     * @param n Número para calcular factorial (0 ≤ n ≤ 20)
+     * @return Factorial de n
+     * @throws IllegalArgumentException si n es negativo o mayor a 20
+     */
+    public long factorial(int n) {
+<span class="fc bfc" id="L70" title="All 2 branches covered.">        if (n &lt; 0) {</span>
+<span class="fc" id="L71">            throw new IllegalArgumentException(&quot;El factorial no está definido para números negativos&quot;);</span>
+        }
+<span class="fc bfc" id="L73" title="All 2 branches covered.">        if (n &gt; 20) {</span>
+<span class="fc" id="L74">            throw new IllegalArgumentException(&quot;El factorial de números mayores a 20 excede la capacidad de long&quot;);</span>
+        }
+<span class="fc bfc" id="L76" title="All 4 branches covered.">        if (n == 0 || n == 1) {</span>
+<span class="fc" id="L77">            return 1;</span>
+        }
+        
+<span class="fc" id="L80">        long resultado = 1;</span>
+<span class="fc bfc" id="L81" title="All 2 branches covered.">        for (int i = 2; i &lt;= n; i++) {</span>
+<span class="fc" id="L82">            resultado *= i;</span>
+        }
+<span class="fc" id="L84">        return resultado;</span>
+    }
+    
+    /**
+     * Calcula la potencia de un número.
+     * @param base Base de la potencia
+     * @param exponente Exponente (puede ser negativo)
+     * @return Resultado de la potencia
+     */
+    public double potencia(double base, int exponente) {
+<span class="fc bfc" id="L94" title="All 2 branches covered.">        if (exponente == 0) {</span>
+<span class="fc" id="L95">            return 1;</span>
+        }
+        
+<span class="fc" id="L98">        double resultado = 1;</span>
+<span class="fc" id="L99">        int expAbs = Math.abs(exponente);</span>
+        
+<span class="fc bfc" id="L101" title="All 2 branches covered.">        for (int i = 0; i &lt; expAbs; i++) {</span>
+<span class="fc" id="L102">            resultado *= base;</span>
+        }
+        
+<span class="fc bfc" id="L105" title="All 2 branches covered.">        return exponente &gt; 0 ? resultado : 1 / resultado;</span>
+    }
+    
+    /**
+     * Calcula el máximo común divisor de dos números.
+     * @param a Primer número
+     * @param b Segundo número
+     * @return Máximo común divisor
+     */
+    public int mcd(int a, int b) {
+<span class="fc" id="L115">        a = Math.abs(a);</span>
+<span class="fc" id="L116">        b = Math.abs(b);</span>
+        
+<span class="fc bfc" id="L118" title="All 2 branches covered.">        while (b != 0) {</span>
+<span class="fc" id="L119">            int temp = b;</span>
+<span class="fc" id="L120">            b = a % b;</span>
+<span class="fc" id="L121">            a = temp;</span>
+<span class="fc" id="L122">        }</span>
+<span class="fc" id="L123">        return a;</span>
+    }
+    
+    /**
+     * Calcula el mínimo común múltiplo de dos números.
+     * @param a Primer número
+     * @param b Segundo número
+     * @return Mínimo común múltiplo
+     */
+    public int mcm(int a, int b) {
+<span class="fc bfc" id="L133" title="All 4 branches covered.">        if (a == 0 || b == 0) {</span>
+<span class="fc" id="L134">            return 0;</span>
+        }
+<span class="fc" id="L136">        return Math.abs(a * b) / mcd(a, b);</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.10.202304240956</span></div></body></html>

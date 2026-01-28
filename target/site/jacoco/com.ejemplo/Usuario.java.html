@@ -1,0 +1,225 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>Usuario.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">Proyecto de Pruebas Unitarias</a> &gt; <a href="index.source.html" class="el_package">com.ejemplo</a> &gt; <span class="el_source">Usuario.java</span></div><h1>Usuario.java</h1><pre class="source lang-java linenums">package com.ejemplo;
+
+import java.time.LocalDate;
+import java.time.Period;
+
+/**
+ * Clase que representa a un usuario del sistema.
+ * Contiene información personal y métodos para validación y gestión.
+ */
+public class Usuario {
+    private String id;
+    private String nombre;
+    private String apellido;
+    private String email;
+    private LocalDate fechaNacimiento;
+    private boolean activo;
+    private int intentosLogin;
+    
+    /**
+     * Constructor principal para crear un usuario.
+     * @param id Identificador único del usuario
+     * @param nombre Nombre del usuario
+     * @param apellido Apellido del usuario
+     * @param email Correo electrónico
+     * @param fechaNacimiento Fecha de nacimiento
+     */
+<span class="fc" id="L27">    public Usuario(String id, String nombre, String apellido, String email, LocalDate fechaNacimiento) {</span>
+<span class="fc" id="L28">        setId(id);</span>
+<span class="fc" id="L29">        setNombre(nombre);</span>
+<span class="fc" id="L30">        setApellido(apellido);</span>
+<span class="fc" id="L31">        setEmail(email);</span>
+<span class="fc" id="L32">        setFechaNacimiento(fechaNacimiento);</span>
+<span class="fc" id="L33">        this.activo = true;</span>
+<span class="fc" id="L34">        this.intentosLogin = 0;</span>
+<span class="fc" id="L35">    }</span>
+    
+    /**
+     * Constructor simplificado para pruebas.
+     * @param id Identificador único
+     * @param nombre Nombre completo
+     * @param email Correo electrónico
+     */
+    public Usuario(String id, String nombre, String email) {
+<span class="fc" id="L44">        this(id, nombre, &quot;&quot;, email, LocalDate.now().minusYears(20));</span>
+<span class="fc" id="L45">    }</span>
+    
+    // ============ GETTERS ============
+<span class="fc" id="L48">    public String getId() { return id; }</span>
+<span class="fc" id="L49">    public String getNombre() { return nombre; }</span>
+<span class="fc" id="L50">    public String getApellido() { return apellido; }</span>
+<span class="fc" id="L51">    public String getEmail() { return email; }</span>
+<span class="nc" id="L52">    public LocalDate getFechaNacimiento() { return fechaNacimiento; }</span>
+<span class="fc" id="L53">    public boolean isActivo() { return activo; }</span>
+<span class="fc" id="L54">    public int getIntentosLogin() { return intentosLogin; }</span>
+    
+    // ============ SETTERS CON VALIDACIÓN ============
+    public void setId(String id) {
+<span class="pc bpc" id="L58" title="1 of 4 branches missed.">        if (id == null || id.trim().isEmpty()) {</span>
+<span class="fc" id="L59">            throw new IllegalArgumentException(&quot;El ID no puede estar vacío&quot;);</span>
+        }
+<span class="fc" id="L61">        this.id = id;</span>
+<span class="fc" id="L62">    }</span>
+    
+    public void setNombre(String nombre) {
+<span class="pc bpc" id="L65" title="1 of 4 branches missed.">        if (nombre == null || nombre.trim().isEmpty()) {</span>
+<span class="fc" id="L66">            throw new IllegalArgumentException(&quot;El nombre no puede estar vacío&quot;);</span>
+        }
+<span class="fc" id="L68">        this.nombre = nombre.trim();</span>
+<span class="fc" id="L69">    }</span>
+    
+    public void setApellido(String apellido) {
+<span class="pc bpc" id="L72" title="1 of 2 branches missed.">        this.apellido = apellido != null ? apellido.trim() : &quot;&quot;;</span>
+<span class="fc" id="L73">    }</span>
+    
+    public void setEmail(String email) {
+<span class="fc bfc" id="L76" title="All 2 branches covered.">        if (!esEmailValido(email)) {</span>
+<span class="fc" id="L77">            throw new IllegalArgumentException(&quot;Email inválido: &quot; + email);</span>
+        }
+<span class="fc" id="L79">        this.email = email;</span>
+<span class="fc" id="L80">    }</span>
+    
+    public void setFechaNacimiento(LocalDate fechaNacimiento) {
+<span class="pc bpc" id="L83" title="1 of 2 branches missed.">        if (fechaNacimiento == null) {</span>
+<span class="nc" id="L84">            throw new IllegalArgumentException(&quot;La fecha de nacimiento no puede ser nula&quot;);</span>
+        }
+<span class="fc bfc" id="L86" title="All 2 branches covered.">        if (fechaNacimiento.isAfter(LocalDate.now())) {</span>
+<span class="fc" id="L87">            throw new IllegalArgumentException(&quot;La fecha de nacimiento no puede ser futura&quot;);</span>
+        }
+<span class="fc" id="L89">        this.fechaNacimiento = fechaNacimiento;</span>
+<span class="fc" id="L90">    }</span>
+    
+    // ============ MÉTODOS DE NEGOCIO ============
+    
+    /**
+     * Desactiva el usuario.
+     */
+    public void desactivar() {
+<span class="fc" id="L98">        this.activo = false;</span>
+<span class="fc" id="L99">        System.out.println(&quot;Usuario &quot; + id + &quot; desactivado&quot;);</span>
+<span class="fc" id="L100">    }</span>
+    
+    /**
+     * Activa el usuario y reinicia intentos de login.
+     */
+    public void activar() {
+<span class="fc" id="L106">        this.activo = true;</span>
+<span class="fc" id="L107">        this.intentosLogin = 0;</span>
+<span class="fc" id="L108">        System.out.println(&quot;Usuario &quot; + id + &quot; activado&quot;);</span>
+<span class="fc" id="L109">    }</span>
+    
+    /**
+     * Valida si un email es válido.
+     * @param email Email a validar
+     * @return true si el email es válido
+     */
+    public static boolean esEmailValido(String email) {
+<span class="fc bfc" id="L117" title="All 4 branches covered.">        if (email == null || email.trim().isEmpty()) {</span>
+<span class="fc" id="L118">            return false;</span>
+        }
+<span class="fc" id="L120">        String emailRegex = &quot;^[A-Za-z0-9+_.-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$&quot;;</span>
+<span class="fc" id="L121">        return email.matches(emailRegex);</span>
+    }
+    
+    /**
+     * Valida el email actual del usuario.
+     * @return true si el email actual es válido
+     */
+    public boolean esEmailValido() {
+<span class="fc" id="L129">        return esEmailValido(this.email);</span>
+    }
+    
+    /**
+     * Calcula la edad del usuario en años.
+     * @return Edad en años
+     */
+    public int calcularEdad() {
+<span class="pc bpc" id="L137" title="1 of 2 branches missed.">        if (fechaNacimiento == null) {</span>
+<span class="nc" id="L138">            return 0;</span>
+        }
+<span class="fc" id="L140">        return Period.between(fechaNacimiento, LocalDate.now()).getYears();</span>
+    }
+    
+    /**
+     * Verifica si el usuario es mayor de edad.
+     * @return true si tiene 18 años o más
+     */
+    public boolean esMayorDeEdad() {
+<span class="fc bfc" id="L148" title="All 2 branches covered.">        return calcularEdad() &gt;= 18;</span>
+    }
+    
+    /**
+     * Intento de login del usuario.
+     * @param password Contraseña a verificar
+     * @return true si el login es exitoso
+     */
+    public boolean login(String password) {
+<span class="fc bfc" id="L157" title="All 2 branches covered.">        if (!activo) {</span>
+<span class="fc" id="L158">            System.out.println(&quot;Login fallido: usuario inactivo&quot;);</span>
+<span class="fc" id="L159">            return false;</span>
+        }
+        
+        // Simulación simple de validación de contraseña
+<span class="fc" id="L163">        boolean loginExitoso = &quot;password123&quot;.equals(password);</span>
+        
+<span class="fc bfc" id="L165" title="All 2 branches covered.">        if (loginExitoso) {</span>
+<span class="fc" id="L166">            intentosLogin = 0;</span>
+<span class="fc" id="L167">            System.out.println(&quot;Login exitoso para usuario &quot; + id);</span>
+<span class="fc" id="L168">            return true;</span>
+        } else {
+<span class="fc" id="L170">            intentosLogin++;</span>
+<span class="fc" id="L171">            System.out.println(&quot;Login fallido para usuario &quot; + id + &quot;. Intentos: &quot; + intentosLogin);</span>
+            
+<span class="fc bfc" id="L173" title="All 2 branches covered.">            if (intentosLogin &gt;= 3) {</span>
+<span class="fc" id="L174">                desactivar();</span>
+<span class="fc" id="L175">                System.out.println(&quot;Usuario &quot; + id + &quot; desactivado por demasiados intentos fallidos&quot;);</span>
+            }
+<span class="fc" id="L177">            return false;</span>
+        }
+    }
+    
+    /**
+     * Obtiene el nombre completo del usuario.
+     * @return Nombre y apellido concatenados
+     */
+    public String getNombreCompleto() {
+<span class="pc bpc" id="L186" title="2 of 4 branches missed.">        if (apellido == null || apellido.isEmpty()) {</span>
+<span class="nc" id="L187">            return nombre;</span>
+        }
+<span class="fc" id="L189">        return nombre + &quot; &quot; + apellido;</span>
+    }
+    
+    /**
+     * Obtiene las iniciales del usuario.
+     * @return Iniciales (ej: &quot;JP&quot; para Juan Pérez)
+     */
+    public String getIniciales() {
+<span class="fc" id="L197">        String iniciales = nombre.substring(0, 1).toUpperCase();</span>
+<span class="pc bpc" id="L198" title="1 of 4 branches missed.">        if (apellido != null &amp;&amp; !apellido.isEmpty()) {</span>
+<span class="fc" id="L199">            iniciales += apellido.substring(0, 1).toUpperCase();</span>
+        }
+<span class="fc" id="L201">        return iniciales;</span>
+    }
+    
+    // ============ OVERRIDE METHODS ============
+    
+    @Override
+    public String toString() {
+<span class="fc" id="L208">        return String.format(&quot;Usuario[ID=%s, Nombre=%s, Email=%s, Activo=%s, Edad=%d]&quot;, </span>
+<span class="fc" id="L209">                            id, getNombreCompleto(), email, activo, calcularEdad());</span>
+    }
+    
+    @Override
+    public boolean equals(Object obj) {
+<span class="fc bfc" id="L214" title="All 2 branches covered.">        if (this == obj) return true;</span>
+<span class="pc bpc" id="L215" title="2 of 4 branches missed.">        if (obj == null || getClass() != obj.getClass()) return false;</span>
+<span class="fc" id="L216">        Usuario usuario = (Usuario) obj;</span>
+<span class="fc" id="L217">        return id.equals(usuario.id);</span>
+    }
+    
+    @Override
+    public int hashCode() {
+<span class="fc" id="L222">        return id.hashCode();</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.10.202304240956</span></div></body></html>

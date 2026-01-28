@@ -1,0 +1,366 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>UsuarioService.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">Proyecto de Pruebas Unitarias</a> &gt; <a href="index.source.html" class="el_package">com.ejemplo</a> &gt; <span class="el_source">UsuarioService.java</span></div><h1>UsuarioService.java</h1><pre class="source lang-java linenums">package com.ejemplo;
+
+import java.time.LocalDate;
+import java.util.HashMap;
+import java.util.Map;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.stream.Collectors;
+
+/**
+ * Servicio para gestionar usuarios en el sistema.
+ * Proporciona operaciones CRUD y consultas sobre usuarios.
+ */
+<span class="fc" id="L14">public class UsuarioService {</span>
+<span class="fc" id="L15">    private Map&lt;String, Usuario&gt; usuarios = new HashMap&lt;&gt;();</span>
+<span class="fc" id="L16">    private int totalRegistros = 0;</span>
+    
+    // ============ OPERACIONES CRUD ============
+    
+    /**
+     * Registra un nuevo usuario en el sistema.
+     * @param usuario Usuario a registrar
+     * @return El usuario registrado
+     * @throws IllegalArgumentException si el usuario es inválido
+     */
+    public Usuario registrarUsuario(Usuario usuario) {
+<span class="pc bpc" id="L27" title="1 of 2 branches missed.">        if (usuario == null) {</span>
+<span class="nc" id="L28">            throw new IllegalArgumentException(&quot;El usuario no puede ser nulo&quot;);</span>
+        }
+        
+<span class="pc bpc" id="L31" title="1 of 2 branches missed.">        if (!usuario.esEmailValido()) {</span>
+<span class="nc" id="L32">            throw new IllegalArgumentException(&quot;El email del usuario es inválido: &quot; + usuario.getEmail());</span>
+        }
+        
+<span class="fc bfc" id="L35" title="All 2 branches covered.">        if (usuarios.containsKey(usuario.getId())) {</span>
+<span class="fc" id="L36">            throw new IllegalArgumentException(&quot;Ya existe un usuario con ID: &quot; + usuario.getId());</span>
+        }
+        
+<span class="fc bfc" id="L39" title="All 2 branches covered.">        if (existeEmail(usuario.getEmail())) {</span>
+<span class="fc" id="L40">            throw new IllegalArgumentException(&quot;Ya existe un usuario con email: &quot; + usuario.getEmail());</span>
+        }
+        
+<span class="fc" id="L43">        usuarios.put(usuario.getId(), usuario);</span>
+<span class="fc" id="L44">        totalRegistros++;</span>
+        
+<span class="fc" id="L46">        System.out.println(&quot;✅ Usuario registrado: &quot; + usuario.getNombreCompleto());</span>
+<span class="fc" id="L47">        return usuario;</span>
+    }
+    
+    /**
+     * Busca un usuario por su ID.
+     * @param id ID del usuario a buscar
+     * @return Usuario encontrado o null si no existe
+     */
+    public Usuario buscarUsuario(String id) {
+<span class="fc" id="L56">        Usuario usuario = usuarios.get(id);</span>
+<span class="fc bfc" id="L57" title="All 2 branches covered.">        if (usuario == null) {</span>
+<span class="fc" id="L58">            System.out.println(&quot;⚠️ Usuario con ID &quot; + id + &quot; no encontrado&quot;);</span>
+        }
+<span class="fc" id="L60">        return usuario;</span>
+    }
+    
+    /**
+     * Busca un usuario por su email.
+     * @param email Email del usuario
+     * @return Usuario encontrado o null
+     */
+    public Usuario buscarPorEmail(String email) {
+<span class="pc bpc" id="L69" title="1 of 2 branches missed.">        for (Usuario usuario : usuarios.values()) {</span>
+<span class="pc bpc" id="L70" title="1 of 2 branches missed.">            if (usuario.getEmail().equalsIgnoreCase(email)) {</span>
+<span class="fc" id="L71">                return usuario;</span>
+            }
+<span class="nc" id="L73">        }</span>
+<span class="nc" id="L74">        System.out.println(&quot;⚠️ Usuario con email &quot; + email + &quot; no encontrado&quot;);</span>
+<span class="nc" id="L75">        return null;</span>
+    }
+    
+    /**
+     * Actualiza la información de un usuario.
+     * @param id ID del usuario a actualizar
+     * @param nuevoNombre Nuevo nombre (opcional, null para no cambiar)
+     * @param nuevoEmail Nuevo email (opcional, null para no cambiar)
+     * @return true si se actualizó correctamente
+     */
+    public boolean actualizarUsuario(String id, String nuevoNombre, String nuevoEmail) {
+<span class="fc" id="L86">        Usuario usuario = usuarios.get(id);</span>
+<span class="pc bpc" id="L87" title="1 of 2 branches missed.">        if (usuario == null) {</span>
+<span class="nc" id="L88">            System.out.println(&quot;❌ No se puede actualizar: usuario &quot; + id + &quot; no encontrado&quot;);</span>
+<span class="nc" id="L89">            return false;</span>
+        }
+        
+        try {
+<span class="pc bpc" id="L93" title="1 of 4 branches missed.">            if (nuevoNombre != null &amp;&amp; !nuevoNombre.trim().isEmpty()) {</span>
+<span class="fc" id="L94">                usuario.setNombre(nuevoNombre);</span>
+            }
+            
+<span class="pc bpc" id="L97" title="2 of 4 branches missed.">            if (nuevoEmail != null &amp;&amp; !nuevoEmail.trim().isEmpty()) {</span>
+<span class="pc bpc" id="L98" title="1 of 4 branches missed.">                if (existeEmail(nuevoEmail) &amp;&amp; !usuario.getEmail().equalsIgnoreCase(nuevoEmail)) {</span>
+<span class="fc" id="L99">                    throw new IllegalArgumentException(&quot;El email &quot; + nuevoEmail + &quot; ya está en uso&quot;);</span>
+                }
+<span class="fc" id="L101">                usuario.setEmail(nuevoEmail);</span>
+            }
+            
+<span class="fc" id="L104">            System.out.println(&quot;✅ Usuario &quot; + id + &quot; actualizado correctamente&quot;);</span>
+<span class="fc" id="L105">            return true;</span>
+            
+<span class="fc" id="L107">        } catch (IllegalArgumentException e) {</span>
+<span class="fc" id="L108">            System.out.println(&quot;❌ Error al actualizar usuario &quot; + id + &quot;: &quot; + e.getMessage());</span>
+<span class="fc" id="L109">            return false;</span>
+        }
+    }
+    
+    /**
+     * Elimina un usuario del sistema.
+     * @param id ID del usuario a eliminar
+     * @return true si se eliminó correctamente
+     */
+    public boolean eliminarUsuario(String id) {
+<span class="fc" id="L119">        Usuario eliminado = usuarios.remove(id);</span>
+<span class="fc bfc" id="L120" title="All 2 branches covered.">        if (eliminado != null) {</span>
+<span class="fc" id="L121">            System.out.println(&quot;✅ Usuario &quot; + id + &quot; eliminado: &quot; + eliminado.getNombreCompleto());</span>
+<span class="fc" id="L122">            return true;</span>
+        } else {
+<span class="fc" id="L124">            System.out.println(&quot;⚠️ No se pudo eliminar: usuario &quot; + id + &quot; no encontrado&quot;);</span>
+<span class="fc" id="L125">            return false;</span>
+        }
+    }
+    
+    // ============ CONSULTAS Y REPORTES ============
+    
+    /**
+     * Obtiene todos los usuarios registrados.
+     * @return Lista de todos los usuarios
+     */
+    public List&lt;Usuario&gt; obtenerTodosUsuarios() {
+<span class="fc" id="L136">        return new ArrayList&lt;&gt;(usuarios.values());</span>
+    }
+    
+    /**
+     * Obtiene usuarios activos.
+     * @return Lista de usuarios activos
+     */
+    public List&lt;Usuario&gt; obtenerUsuariosActivos() {
+<span class="fc" id="L144">        return usuarios.values().stream()</span>
+<span class="fc" id="L145">                .filter(Usuario::isActivo)</span>
+<span class="fc" id="L146">                .collect(Collectors.toList());</span>
+    }
+    
+    /**
+     * Obtiene usuarios inactivos.
+     * @return Lista de usuarios inactivos
+     */
+    public List&lt;Usuario&gt; obtenerUsuariosInactivos() {
+<span class="nc" id="L154">        return usuarios.values().stream()</span>
+<span class="nc bnc" id="L155" title="All 2 branches missed.">                .filter(u -&gt; !u.isActivo())</span>
+<span class="nc" id="L156">                .collect(Collectors.toList());</span>
+    }
+    
+    /**
+     * Obtiene usuarios mayores de edad.
+     * @return Lista de usuarios mayores de 18 años
+     */
+    public List&lt;Usuario&gt; obtenerUsuariosMayoresDeEdad() {
+<span class="fc" id="L164">        return usuarios.values().stream()</span>
+<span class="fc" id="L165">                .filter(Usuario::esMayorDeEdad)</span>
+<span class="fc" id="L166">                .collect(Collectors.toList());</span>
+    }
+    
+    /**
+     * Busca usuarios por nombre (búsqueda parcial).
+     * @param nombreBuscado Fragmento del nombre a buscar
+     * @return Lista de usuarios cuyo nombre contiene el texto
+     */
+    public List&lt;Usuario&gt; buscarPorNombre(String nombreBuscado) {
+<span class="pc bpc" id="L175" title="2 of 4 branches missed.">        if (nombreBuscado == null || nombreBuscado.trim().isEmpty()) {</span>
+<span class="nc" id="L176">            return new ArrayList&lt;&gt;();</span>
+        }
+        
+<span class="fc" id="L179">        String busqueda = nombreBuscado.toLowerCase().trim();</span>
+<span class="fc" id="L180">        return usuarios.values().stream()</span>
+<span class="fc bfc" id="L181" title="All 2 branches covered.">                .filter(u -&gt; u.getNombre().toLowerCase().contains(busqueda) ||</span>
+<span class="pc bpc" id="L182" title="1 of 2 branches missed.">                            u.getApellido().toLowerCase().contains(busqueda))</span>
+<span class="fc" id="L183">                .collect(Collectors.toList());</span>
+    }
+    
+    /**
+     * Obtiene usuarios registrados en un rango de edades.
+     * @param edadMin Edad mínima (inclusive)
+     * @param edadMax Edad máxima (inclusive)
+     * @return Lista de usuarios en el rango de edades
+     */
+    public List&lt;Usuario&gt; obtenerUsuariosPorRangoEdad(int edadMin, int edadMax) {
+<span class="fc" id="L193">        return usuarios.values().stream()</span>
+<span class="fc" id="L194">                .filter(u -&gt; {</span>
+<span class="fc" id="L195">                    int edad = u.calcularEdad();</span>
+<span class="pc bpc" id="L196" title="1 of 4 branches missed.">                    return edad &gt;= edadMin &amp;&amp; edad &lt;= edadMax;</span>
+                })
+<span class="fc" id="L198">                .collect(Collectors.toList());</span>
+    }
+    
+    // ============ MÉTRICAS Y ESTADÍSTICAS ============
+    
+    /**
+     * Cuenta el total de usuarios registrados.
+     * @return Número total de usuarios
+     */
+    public int contarTotalUsuarios() {
+<span class="fc" id="L208">        return usuarios.size();</span>
+    }
+    
+    /**
+     * Cuenta usuarios activos.
+     * @return Número de usuarios activos
+     */
+    public int contarUsuariosActivos() {
+<span class="fc" id="L216">        return (int) usuarios.values().stream()</span>
+<span class="fc" id="L217">                .filter(Usuario::isActivo)</span>
+<span class="fc" id="L218">                .count();</span>
+    }
+    
+    /**
+     * Cuenta usuarios inactivos.
+     * @return Número de usuarios inactivos
+     */
+    public int contarUsuariosInactivos() {
+<span class="fc" id="L226">        return contarTotalUsuarios() - contarUsuariosActivos();</span>
+    }
+    
+    /**
+     * Calcula el promedio de edad de los usuarios.
+     * @return Promedio de edad
+     */
+    public double calcularPromedioEdad() {
+<span class="pc bpc" id="L234" title="1 of 2 branches missed.">        if (usuarios.isEmpty()) {</span>
+<span class="nc" id="L235">            return 0.0;</span>
+        }
+        
+<span class="fc" id="L238">        double sumaEdades = usuarios.values().stream()</span>
+<span class="fc" id="L239">                .mapToInt(Usuario::calcularEdad)</span>
+<span class="fc" id="L240">                .sum();</span>
+        
+<span class="fc" id="L242">        return sumaEdades / usuarios.size();</span>
+    }
+    
+    /**
+     * Obtiene la edad del usuario más joven.
+     * @return Edad del usuario más joven
+     */
+    public int obtenerEdadMinima() {
+<span class="fc" id="L250">        return usuarios.values().stream()</span>
+<span class="fc" id="L251">                .mapToInt(Usuario::calcularEdad)</span>
+<span class="fc" id="L252">                .min()</span>
+<span class="fc" id="L253">                .orElse(0);</span>
+    }
+    
+    /**
+     * Obtiene la edad del usuario más viejo.
+     * @return Edad del usuario más viejo
+     */
+    public int obtenerEdadMaxima() {
+<span class="fc" id="L261">        return usuarios.values().stream()</span>
+<span class="fc" id="L262">                .mapToInt(Usuario::calcularEdad)</span>
+<span class="fc" id="L263">                .max()</span>
+<span class="fc" id="L264">                .orElse(0);</span>
+    }
+    
+    // ============ VALIDACIONES Y UTILIDADES ============
+    
+    /**
+     * Verifica si existe un usuario con el email dado.
+     * @param email Email a verificar
+     * @return true si existe un usuario con ese email
+     */
+    public boolean existeEmail(String email) {
+<span class="fc" id="L275">        return usuarios.values().stream()</span>
+<span class="fc" id="L276">                .anyMatch(u -&gt; u.getEmail().equalsIgnoreCase(email));</span>
+    }
+    
+    /**
+     * Verifica si existe un usuario con el ID dado.
+     * @param id ID a verificar
+     * @return true si existe un usuario con ese ID
+     */
+    public boolean existeUsuario(String id) {
+<span class="fc" id="L285">        return usuarios.containsKey(id);</span>
+    }
+    
+    /**
+     * Intento de login para un usuario.
+     * @param id ID del usuario
+     * @param password Contraseña
+     * @return true si el login es exitoso
+     */
+    public boolean loginUsuario(String id, String password) {
+<span class="fc" id="L295">        Usuario usuario = usuarios.get(id);</span>
+<span class="pc bpc" id="L296" title="1 of 2 branches missed.">        if (usuario == null) {</span>
+<span class="nc" id="L297">            System.out.println(&quot;❌ Login fallido: usuario &quot; + id + &quot; no existe&quot;);</span>
+<span class="nc" id="L298">            return false;</span>
+        }
+<span class="fc" id="L300">        return usuario.login(password);</span>
+    }
+    
+    /**
+     * Activa un usuario por ID.
+     * @param id ID del usuario
+     * @return true si se activó correctamente
+     */
+    public boolean activarUsuario(String id) {
+<span class="fc" id="L309">        Usuario usuario = usuarios.get(id);</span>
+<span class="pc bpc" id="L310" title="1 of 2 branches missed.">        if (usuario != null) {</span>
+<span class="fc" id="L311">            usuario.activar();</span>
+<span class="fc" id="L312">            return true;</span>
+        }
+<span class="nc" id="L314">        return false;</span>
+    }
+    
+    /**
+     * Desactiva un usuario por ID.
+     * @param id ID del usuario
+     * @return true si se desactivó correctamente
+     */
+    public boolean desactivarUsuario(String id) {
+<span class="fc" id="L323">        Usuario usuario = usuarios.get(id);</span>
+<span class="pc bpc" id="L324" title="1 of 2 branches missed.">        if (usuario != null) {</span>
+<span class="fc" id="L325">            usuario.desactivar();</span>
+<span class="fc" id="L326">            return true;</span>
+        }
+<span class="nc" id="L328">        return false;</span>
+    }
+    
+    /**
+     * Obtiene estadísticas generales del sistema.
+     * @return String con estadísticas formateadas
+     */
+    public String obtenerEstadisticas() {
+<span class="fc" id="L336">        return String.format(</span>
+            &quot;📊 ESTADÍSTICAS DEL SISTEMA:\n&quot; +
+            &quot;Total usuarios: %d\n&quot; +
+            &quot;Usuarios activos: %d\n&quot; +
+            &quot;Usuarios inactivos: %d\n&quot; +
+            &quot;Promedio edad: %.1f años\n&quot; +
+            &quot;Edad mínima: %d años\n&quot; +
+            &quot;Edad máxima: %d años\n&quot; +
+            &quot;Total registros realizados: %d&quot;,
+<span class="fc" id="L345">            contarTotalUsuarios(),</span>
+<span class="fc" id="L346">            contarUsuariosActivos(),</span>
+<span class="fc" id="L347">            contarUsuariosInactivos(),</span>
+<span class="fc" id="L348">            calcularPromedioEdad(),</span>
+<span class="fc" id="L349">            obtenerEdadMinima(),</span>
+<span class="fc" id="L350">            obtenerEdadMaxima(),</span>
+<span class="fc" id="L351">            totalRegistros</span>
+        );
+    }
+    
+    /**
+     * Limpia todos los usuarios del sistema.
+     * @return Número de usuarios eliminados
+     */
+    public int limpiarTodosUsuarios() {
+<span class="fc" id="L360">        int cantidad = usuarios.size();</span>
+<span class="fc" id="L361">        usuarios.clear();</span>
+<span class="fc" id="L362">        System.out.println(&quot;🧹 Se eliminaron &quot; + cantidad + &quot; usuarios del sistema&quot;);</span>
+<span class="fc" id="L363">        return cantidad;</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.10.202304240956</span></div></body></html>

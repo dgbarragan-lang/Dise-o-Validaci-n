@@ -1,0 +1,359 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>Main.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">Proyecto de Pruebas Unitarias</a> &gt; <a href="index.source.html" class="el_package">com.ejemplo</a> &gt; <span class="el_source">Main.java</span></div><h1>Main.java</h1><pre class="source lang-java linenums">package com.ejemplo;
+
+import java.time.LocalDate;
+import java.util.Scanner;
+
+
+<span class="nc" id="L7">public class Main {</span>
+    
+<span class="nc" id="L9">    private static Calculadora calculadora = new Calculadora();</span>
+<span class="nc" id="L10">    private static UsuarioService usuarioService = new UsuarioService();</span>
+<span class="nc" id="L11">    private static Scanner scanner = new Scanner(System.in);</span>
+    
+    public static void main(String[] args) {
+<span class="nc" id="L14">        mostrarBanner();</span>
+        
+<span class="nc" id="L16">        boolean salir = false;</span>
+<span class="nc bnc" id="L17" title="All 2 branches missed.">        while (!salir) {</span>
+<span class="nc" id="L18">            mostrarMenu();</span>
+<span class="nc" id="L19">            int opcion = leerOpcion();</span>
+<span class="nc" id="L20">            salir = procesarOpcion(opcion);</span>
+<span class="nc" id="L21">        }</span>
+        
+<span class="nc" id="L23">        scanner.close();</span>
+<span class="nc" id="L24">        System.out.println(&quot;\n👋 ¡Gracias por usar el sistema!&quot;);</span>
+<span class="nc" id="L25">    }</span>
+    
+    private static void mostrarBanner() {
+<span class="nc" id="L28">        System.out.println(&quot;╔══════════════════════════════════════════════════════════╗&quot;);</span>
+<span class="nc" id="L29">        System.out.println(&quot;║      🚀 SISTEMA DE GESTIÓN Y CÁLCULOS V1.0               ║&quot;);</span>
+<span class="nc" id="L30">        System.out.println(&quot;║      Autor: Daniel Barragan                              ║&quot;);</span>
+<span class="nc" id="L31">        System.out.println(&quot;║      Curso: Met. Desarrollo de Software                  ║&quot;);</span>
+<span class="nc" id="L32">        System.out.println(&quot;╚══════════════════════════════════════════════════════════╝\n&quot;);</span>
+<span class="nc" id="L33">    }</span>
+    
+    private static void mostrarMenu() {
+<span class="nc" id="L36">        System.out.println(&quot;\n════════════════ MENÚ PRINCIPAL ════════════════&quot;);</span>
+<span class="nc" id="L37">        System.out.println(&quot;1. Operaciones con Calculadora&quot;);</span>
+<span class="nc" id="L38">        System.out.println(&quot;2. Gestión de Usuarios&quot;);</span>
+<span class="nc" id="L39">        System.out.println(&quot;3. Reportes y Estadísticas&quot;);</span>
+<span class="nc" id="L40">        System.out.println(&quot;4. Ejecutar Pruebas Automáticas&quot;);</span>
+<span class="nc" id="L41">        System.out.println(&quot;5. Demostración Completa&quot;);</span>
+<span class="nc" id="L42">        System.out.println(&quot;0. Salir&quot;);</span>
+<span class="nc" id="L43">        System.out.print(&quot;Seleccione una opción: &quot;);</span>
+<span class="nc" id="L44">    }</span>
+    
+    private static int leerOpcion() {
+        try {
+<span class="nc" id="L48">            return Integer.parseInt(scanner.nextLine());</span>
+<span class="nc" id="L49">        } catch (NumberFormatException e) {</span>
+<span class="nc" id="L50">            return -1;</span>
+        }
+    }
+    
+    private static boolean procesarOpcion(int opcion) {
+<span class="nc bnc" id="L55" title="All 7 branches missed.">        switch (opcion) {</span>
+            case 1:
+<span class="nc" id="L57">                menuCalculadora();</span>
+<span class="nc" id="L58">                break;</span>
+            case 2:
+<span class="nc" id="L60">                menuUsuarios();</span>
+<span class="nc" id="L61">                break;</span>
+            case 3:
+<span class="nc" id="L63">                menuReportes();</span>
+<span class="nc" id="L64">                break;</span>
+            case 4:
+<span class="nc" id="L66">                ejecutarPruebas();</span>
+<span class="nc" id="L67">                break;</span>
+            case 5:
+<span class="nc" id="L69">                demostracionCompleta();</span>
+<span class="nc" id="L70">                break;</span>
+            case 0:
+<span class="nc" id="L72">                return true;</span>
+            default:
+<span class="nc" id="L74">                System.out.println(&quot;❌ Opción no válida. Intente de nuevo.&quot;);</span>
+        }
+<span class="nc" id="L76">        return false;</span>
+    }
+    
+    private static void menuCalculadora() {
+<span class="nc" id="L80">        System.out.println(&quot;\n════════════ CALCULADORA ════════════&quot;);</span>
+<span class="nc" id="L81">        System.out.println(&quot;1. Sumar&quot;);</span>
+<span class="nc" id="L82">        System.out.println(&quot;2. Restar&quot;);</span>
+<span class="nc" id="L83">        System.out.println(&quot;3. Multiplicar&quot;);</span>
+<span class="nc" id="L84">        System.out.println(&quot;4. Dividir&quot;);</span>
+<span class="nc" id="L85">        System.out.println(&quot;5. Verificar par/impar&quot;);</span>
+<span class="nc" id="L86">        System.out.println(&quot;6. Calcular factorial&quot;);</span>
+<span class="nc" id="L87">        System.out.println(&quot;7. Calcular potencia&quot;);</span>
+<span class="nc" id="L88">        System.out.println(&quot;8. Calcular MCD&quot;);</span>
+<span class="nc" id="L89">        System.out.println(&quot;9. Volver al menú principal&quot;);</span>
+<span class="nc" id="L90">        System.out.print(&quot;Seleccione: &quot;);</span>
+        
+<span class="nc" id="L92">        int opcion = leerOpcion();</span>
+<span class="nc bnc" id="L93" title="All 4 branches missed.">        if (opcion &gt;= 1 &amp;&amp; opcion &lt;= 8) {</span>
+<span class="nc" id="L94">            ejecutarOperacionCalculadora(opcion);</span>
+        }
+<span class="nc" id="L96">    }</span>
+    
+    private static void ejecutarOperacionCalculadora(int opcion) {
+        try {
+<span class="nc" id="L100">            System.out.print(&quot;Ingrese primer número: &quot;);</span>
+<span class="nc" id="L101">            int a = Integer.parseInt(scanner.nextLine());</span>
+<span class="nc" id="L102">            int b = 0;</span>
+            
+<span class="nc bnc" id="L104" title="All 2 branches missed.">            if (opcion != 6) { // Factorial solo necesita un número</span>
+<span class="nc" id="L105">                System.out.print(&quot;Ingrese segundo número: &quot;);</span>
+<span class="nc" id="L106">                b = Integer.parseInt(scanner.nextLine());</span>
+            }
+            
+<span class="nc bnc" id="L109" title="All 9 branches missed.">            switch (opcion) {</span>
+                case 1:
+<span class="nc" id="L111">                    System.out.println(&quot;Resultado: &quot; + calculadora.sumar(a, b));</span>
+<span class="nc" id="L112">                    break;</span>
+                case 2:
+<span class="nc" id="L114">                    System.out.println(&quot;Resultado: &quot; + calculadora.restar(a, b));</span>
+<span class="nc" id="L115">                    break;</span>
+                case 3:
+<span class="nc" id="L117">                    System.out.println(&quot;Resultado: &quot; + calculadora.multiplicar(a, b));</span>
+<span class="nc" id="L118">                    break;</span>
+                case 4:
+<span class="nc" id="L120">                    System.out.println(&quot;Resultado: &quot; + calculadora.dividir(a, b));</span>
+<span class="nc" id="L121">                    break;</span>
+                case 5:
+<span class="nc" id="L123">                    System.out.println(&quot;Es par: &quot; + calculadora.esPar(a));</span>
+<span class="nc" id="L124">                    break;</span>
+                case 6:
+<span class="nc" id="L126">                    System.out.println(&quot;Factorial: &quot; + calculadora.factorial(a));</span>
+<span class="nc" id="L127">                    break;</span>
+                case 7:
+<span class="nc" id="L129">                    System.out.println(&quot;Resultado: &quot; + calculadora.potencia(a, b));</span>
+<span class="nc" id="L130">                    break;</span>
+                case 8:
+<span class="nc" id="L132">                    System.out.println(&quot;MCD: &quot; + calculadora.mcd(a, b));</span>
+                    break;
+            }
+<span class="nc" id="L135">        } catch (NumberFormatException e) {</span>
+<span class="nc" id="L136">            System.out.println(&quot;❌ Error: Debe ingresar números válidos.&quot;);</span>
+<span class="nc" id="L137">        } catch (IllegalArgumentException e) {</span>
+<span class="nc" id="L138">            System.out.println(&quot;❌ Error: &quot; + e.getMessage());</span>
+<span class="nc" id="L139">        }</span>
+<span class="nc" id="L140">    }</span>
+    
+    private static void menuUsuarios() {
+<span class="nc" id="L143">        System.out.println(&quot;\n══════════ GESTIÓN DE USUARIOS ══════════&quot;);</span>
+<span class="nc" id="L144">        System.out.println(&quot;1. Registrar nuevo usuario&quot;);</span>
+<span class="nc" id="L145">        System.out.println(&quot;2. Buscar usuario por ID&quot;);</span>
+<span class="nc" id="L146">        System.out.println(&quot;3. Listar todos los usuarios&quot;);</span>
+<span class="nc" id="L147">        System.out.println(&quot;4. Actualizar usuario&quot;);</span>
+<span class="nc" id="L148">        System.out.println(&quot;5. Eliminar usuario&quot;);</span>
+<span class="nc" id="L149">        System.out.println(&quot;6. Volver al menú principal&quot;);</span>
+<span class="nc" id="L150">        System.out.print(&quot;Seleccione: &quot;);</span>
+        
+<span class="nc" id="L152">        int opcion = leerOpcion();</span>
+<span class="nc bnc" id="L153" title="All 6 branches missed.">        switch (opcion) {</span>
+            case 1:
+<span class="nc" id="L155">                registrarUsuario();</span>
+<span class="nc" id="L156">                break;</span>
+            case 2:
+<span class="nc" id="L158">                buscarUsuario();</span>
+<span class="nc" id="L159">                break;</span>
+            case 3:
+<span class="nc" id="L161">                listarUsuarios();</span>
+<span class="nc" id="L162">                break;</span>
+            case 4:
+<span class="nc" id="L164">                actualizarUsuario();</span>
+<span class="nc" id="L165">                break;</span>
+            case 5:
+<span class="nc" id="L167">                eliminarUsuario();</span>
+                break;
+        }
+<span class="nc" id="L170">    }</span>
+    
+    private static void registrarUsuario() {
+        try {
+<span class="nc" id="L174">            System.out.print(&quot;ID: &quot;);</span>
+<span class="nc" id="L175">            String id = scanner.nextLine();</span>
+            
+<span class="nc" id="L177">            System.out.print(&quot;Nombre: &quot;);</span>
+<span class="nc" id="L178">            String nombre = scanner.nextLine();</span>
+            
+<span class="nc" id="L180">            System.out.print(&quot;Apellido: &quot;);</span>
+<span class="nc" id="L181">            String apellido = scanner.nextLine();</span>
+            
+<span class="nc" id="L183">            System.out.print(&quot;Email: &quot;);</span>
+<span class="nc" id="L184">            String email = scanner.nextLine();</span>
+            
+<span class="nc" id="L186">            System.out.print(&quot;Año de nacimiento: &quot;);</span>
+<span class="nc" id="L187">            int año = Integer.parseInt(scanner.nextLine());</span>
+            
+<span class="nc" id="L189">            System.out.print(&quot;Mes de nacimiento (1-12): &quot;);</span>
+<span class="nc" id="L190">            int mes = Integer.parseInt(scanner.nextLine());</span>
+            
+<span class="nc" id="L192">            System.out.print(&quot;Día de nacimiento: &quot;);</span>
+<span class="nc" id="L193">            int dia = Integer.parseInt(scanner.nextLine());</span>
+            
+<span class="nc" id="L195">            LocalDate fechaNacimiento = LocalDate.of(año, mes, dia);</span>
+<span class="nc" id="L196">            Usuario usuario = new Usuario(id, nombre, apellido, email, fechaNacimiento);</span>
+            
+<span class="nc" id="L198">            usuarioService.registrarUsuario(usuario);</span>
+<span class="nc" id="L199">            System.out.println(&quot;✅ Usuario registrado exitosamente!&quot;);</span>
+            
+<span class="nc" id="L201">        } catch (Exception e) {</span>
+<span class="nc" id="L202">            System.out.println(&quot;❌ Error: &quot; + e.getMessage());</span>
+<span class="nc" id="L203">        }</span>
+<span class="nc" id="L204">    }</span>
+    
+    private static void buscarUsuario() {
+<span class="nc" id="L207">        System.out.print(&quot;Ingrese ID del usuario: &quot;);</span>
+<span class="nc" id="L208">        String id = scanner.nextLine();</span>
+        
+<span class="nc" id="L210">        Usuario usuario = usuarioService.buscarUsuario(id);</span>
+<span class="nc bnc" id="L211" title="All 2 branches missed.">        if (usuario != null) {</span>
+<span class="nc" id="L212">            System.out.println(&quot;\n📋 Información del usuario:&quot;);</span>
+<span class="nc" id="L213">            System.out.println(&quot;ID: &quot; + usuario.getId());</span>
+<span class="nc" id="L214">            System.out.println(&quot;Nombre: &quot; + usuario.getNombreCompleto());</span>
+<span class="nc" id="L215">            System.out.println(&quot;Email: &quot; + usuario.getEmail());</span>
+<span class="nc" id="L216">            System.out.println(&quot;Edad: &quot; + usuario.calcularEdad() + &quot; años&quot;);</span>
+<span class="nc bnc" id="L217" title="All 2 branches missed.">            System.out.println(&quot;Estado: &quot; + (usuario.isActivo() ? &quot;Activo&quot; : &quot;Inactivo&quot;));</span>
+        } else {
+<span class="nc" id="L219">            System.out.println(&quot;❌ Usuario no encontrado.&quot;);</span>
+        }
+<span class="nc" id="L221">    }</span>
+    
+    private static void listarUsuarios() {
+<span class="nc" id="L224">        System.out.println(&quot;\n👥 LISTA DE USUARIOS:&quot;);</span>
+<span class="nc" id="L225">        System.out.println(&quot;─────────────────────&quot;);</span>
+        
+<span class="nc" id="L227">        var usuarios = usuarioService.obtenerTodosUsuarios();</span>
+<span class="nc bnc" id="L228" title="All 2 branches missed.">        if (usuarios.isEmpty()) {</span>
+<span class="nc" id="L229">            System.out.println(&quot;No hay usuarios registrados.&quot;);</span>
+        } else {
+<span class="nc bnc" id="L231" title="All 2 branches missed.">            for (Usuario usuario : usuarios) {</span>
+<span class="nc" id="L232">                System.out.printf(&quot;%s - %s (%s) - %d años - %s%n&quot;,</span>
+<span class="nc" id="L233">                    usuario.getId(),</span>
+<span class="nc" id="L234">                    usuario.getNombreCompleto(),</span>
+<span class="nc" id="L235">                    usuario.getEmail(),</span>
+<span class="nc" id="L236">                    usuario.calcularEdad(),</span>
+<span class="nc bnc" id="L237" title="All 2 branches missed.">                    usuario.isActivo() ? &quot;✅ Activo&quot; : &quot;❌ Inactivo&quot;);</span>
+<span class="nc" id="L238">            }</span>
+        }
+<span class="nc" id="L240">    }</span>
+    
+    private static void actualizarUsuario() {
+<span class="nc" id="L243">        System.out.print(&quot;ID del usuario a actualizar: &quot;);</span>
+<span class="nc" id="L244">        String id = scanner.nextLine();</span>
+        
+<span class="nc" id="L246">        System.out.print(&quot;Nuevo nombre (dejar vacío para no cambiar): &quot;);</span>
+<span class="nc" id="L247">        String nuevoNombre = scanner.nextLine();</span>
+        
+<span class="nc" id="L249">        System.out.print(&quot;Nuevo email (dejar vacío para no cambiar): &quot;);</span>
+<span class="nc" id="L250">        String nuevoEmail = scanner.nextLine();</span>
+        
+<span class="nc bnc" id="L252" title="All 2 branches missed.">        if (usuarioService.actualizarUsuario(id, </span>
+<span class="nc bnc" id="L253" title="All 2 branches missed.">            nuevoNombre.isEmpty() ? null : nuevoNombre,</span>
+<span class="nc bnc" id="L254" title="All 2 branches missed.">            nuevoEmail.isEmpty() ? null : nuevoEmail)) {</span>
+<span class="nc" id="L255">            System.out.println(&quot;✅ Usuario actualizado exitosamente!&quot;);</span>
+        } else {
+<span class="nc" id="L257">            System.out.println(&quot;❌ No se pudo actualizar el usuario.&quot;);</span>
+        }
+<span class="nc" id="L259">    }</span>
+    
+    private static void eliminarUsuario() {
+<span class="nc" id="L262">        System.out.print(&quot;ID del usuario a eliminar: &quot;);</span>
+<span class="nc" id="L263">        String id = scanner.nextLine();</span>
+        
+<span class="nc bnc" id="L265" title="All 2 branches missed.">        if (usuarioService.eliminarUsuario(id)) {</span>
+<span class="nc" id="L266">            System.out.println(&quot;✅ Usuario eliminado exitosamente!&quot;);</span>
+        } else {
+<span class="nc" id="L268">            System.out.println(&quot;❌ No se pudo eliminar el usuario.&quot;);</span>
+        }
+<span class="nc" id="L270">    }</span>
+    
+    private static void menuReportes() {
+<span class="nc" id="L273">        System.out.println(&quot;\n══════════════ REPORTES ══════════════&quot;);</span>
+<span class="nc" id="L274">        System.out.println(&quot;📊 Usuarios registrados: &quot; + usuarioService.contarTotalUsuarios());</span>
+<span class="nc" id="L275">        System.out.println(&quot;✅ Usuarios activos: &quot; + usuarioService.contarUsuariosActivos());</span>
+<span class="nc" id="L276">        System.out.println(&quot;❌ Usuarios inactivos: &quot; + usuarioService.contarUsuariosInactivos());</span>
+<span class="nc" id="L277">        System.out.println(&quot;📈 Promedio de edad: &quot; + usuarioService.calcularPromedioEdad() + &quot; años&quot;);</span>
+<span class="nc" id="L278">        System.out.println(&quot;👶 Edad mínima: &quot; + usuarioService.obtenerEdadMinima() + &quot; años&quot;);</span>
+<span class="nc" id="L279">        System.out.println(&quot;🧓 Edad máxima: &quot; + usuarioService.obtenerEdadMaxima() + &quot; años&quot;);</span>
+<span class="nc" id="L280">        System.out.println(&quot;👴 Usuarios mayores de edad: &quot; + </span>
+<span class="nc" id="L281">                          usuarioService.obtenerUsuariosMayoresDeEdad().size());</span>
+<span class="nc" id="L282">    }</span>
+    
+    private static void ejecutarPruebas() {
+<span class="nc" id="L285">        System.out.println(&quot;\n════════ PRUEBAS AUTOMÁTICAS ════════&quot;);</span>
+<span class="nc" id="L286">        System.out.println(&quot;🧪 Ejecutando pruebas de Calculadora...&quot;);</span>
+<span class="nc" id="L287">        ejecutarPruebasCalculadora();</span>
+        
+<span class="nc" id="L289">        System.out.println(&quot;\n👤 Ejecutando pruebas de Usuario...&quot;);</span>
+<span class="nc" id="L290">        ejecutarPruebasUsuario();</span>
+        
+<span class="nc" id="L292">        System.out.println(&quot;\n🏢 Ejecutando pruebas de UsuarioService...&quot;);</span>
+<span class="nc" id="L293">        ejecutarPruebasUsuarioService();</span>
+        
+<span class="nc" id="L295">        System.out.println(&quot;\n✅ Todas las pruebas ejecutadas exitosamente!&quot;);</span>
+<span class="nc" id="L296">    }</span>
+    
+    private static void ejecutarPruebasCalculadora() {
+        // Pruebas básicas de la calculadora
+<span class="nc" id="L300">        System.out.println(&quot;5 + 3 = &quot; + calculadora.sumar(5, 3) + &quot; ✓&quot;);</span>
+<span class="nc" id="L301">        System.out.println(&quot;10 - 4 = &quot; + calculadora.restar(10, 4) + &quot; ✓&quot;);</span>
+<span class="nc" id="L302">        System.out.println(&quot;¿8 es par? &quot; + calculadora.esPar(8) + &quot; ✓&quot;);</span>
+        
+        try {
+<span class="nc" id="L305">            calculadora.dividir(10, 0);</span>
+<span class="nc" id="L306">            System.out.println(&quot;❌ División por cero debería fallar&quot;);</span>
+<span class="nc" id="L307">        } catch (IllegalArgumentException e) {</span>
+<span class="nc" id="L308">            System.out.println(&quot;✅ División por cero maneja excepción correctamente&quot;);</span>
+<span class="nc" id="L309">        }</span>
+<span class="nc" id="L310">    }</span>
+    
+    private static void ejecutarPruebasUsuario() {
+<span class="nc" id="L313">        Usuario testUser = new Usuario(&quot;TEST001&quot;, &quot;Test&quot;, &quot;test@example.com&quot;);</span>
+<span class="nc" id="L314">        System.out.println(&quot;Usuario creado: &quot; + testUser.getNombreCompleto() + &quot; ✓&quot;);</span>
+<span class="nc" id="L315">        System.out.println(&quot;Email válido: &quot; + testUser.esEmailValido() + &quot; ✓&quot;);</span>
+<span class="nc" id="L316">        System.out.println(&quot;Mayor de edad: &quot; + testUser.esMayorDeEdad() + &quot; ✓&quot;);</span>
+<span class="nc" id="L317">    }</span>
+    
+    private static void ejecutarPruebasUsuarioService() {
+<span class="nc" id="L320">        UsuarioService testService = new UsuarioService();</span>
+<span class="nc" id="L321">        Usuario testUser = new Usuario(&quot;SERV001&quot;, &quot;Service&quot;, &quot;Test&quot;, &quot;service@test.com&quot;,</span>
+<span class="nc" id="L322">                                      LocalDate.now().minusYears(25));</span>
+        
+<span class="nc" id="L324">        testService.registrarUsuario(testUser);</span>
+<span class="nc" id="L325">        System.out.println(&quot;Usuario registrado en servicio ✓&quot;);</span>
+        
+<span class="nc" id="L327">        Usuario encontrado = testService.buscarUsuario(&quot;SERV001&quot;);</span>
+<span class="nc bnc" id="L328" title="All 2 branches missed.">        System.out.println(&quot;Usuario encontrado: &quot; + (encontrado != null) + &quot; ✓&quot;);</span>
+        
+<span class="nc" id="L330">        System.out.println(&quot;Total usuarios: &quot; + testService.contarTotalUsuarios() + &quot; ✓&quot;);</span>
+<span class="nc" id="L331">    }</span>
+    
+    private static void demostracionCompleta() {
+<span class="nc" id="L334">        System.out.println(&quot;\n════════ DEMOSTRACIÓN COMPLETA ════════&quot;);</span>
+        
+        // 1. Calculadora
+<span class="nc" id="L337">        System.out.println(&quot;\n1. 🧮 DEMOSTRACIÓN CALCULADORA:&quot;);</span>
+<span class="nc" id="L338">        System.out.println(&quot;   Suma: 15 + 7 = &quot; + calculadora.sumar(15, 7));</span>
+<span class="nc" id="L339">        System.out.println(&quot;   Factorial de 6 = &quot; + calculadora.factorial(6));</span>
+<span class="nc" id="L340">        System.out.println(&quot;   MCD de 48 y 18 = &quot; + calculadora.mcd(48, 18));</span>
+        
+        // 2. Usuarios
+<span class="nc" id="L343">        System.out.println(&quot;\n2. 👤 DEMOSTRACIÓN USUARIOS:&quot;);</span>
+<span class="nc" id="L344">        Usuario demoUser = new Usuario(&quot;DEMO001&quot;, &quot;Demo&quot;, &quot;User&quot;, &quot;demo@example.com&quot;,</span>
+<span class="nc" id="L345">                                      LocalDate.of(1998, 12, 5));</span>
+<span class="nc" id="L346">        System.out.println(&quot;   Usuario creado: &quot; + demoUser.getNombreCompleto());</span>
+<span class="nc" id="L347">        System.out.println(&quot;   Edad: &quot; + demoUser.calcularEdad() + &quot; años&quot;);</span>
+<span class="nc" id="L348">        System.out.println(&quot;   Iniciales: &quot; + demoUser.getIniciales());</span>
+        
+        // 3. Servicio
+<span class="nc" id="L351">        System.out.println(&quot;\n3. 🏢 DEMOSTRACIÓN SERVICIO:&quot;);</span>
+<span class="nc" id="L352">        usuarioService.registrarUsuario(demoUser);</span>
+<span class="nc" id="L353">        System.out.println(&quot;   Usuarios registrados: &quot; + usuarioService.contarTotalUsuarios());</span>
+<span class="nc" id="L354">        System.out.println(&quot;   Promedio edad: &quot; + usuarioService.calcularPromedioEdad());</span>
+        
+<span class="nc" id="L356">        System.out.println(&quot;\n🎯 Demostración completada exitosamente!&quot;);</span>
+<span class="nc" id="L357">    }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.10.202304240956</span></div></body></html>
